@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ciijlfw4ls0tb"
+path="res://.godot/imported/- Press Start -.mp3-4e2f5b18b7488a13225feef10df716b7.mp3str"
+
+[deps]
+
+source_file="res://Sounds/- Press Start -.mp3"
+dest_files=["res://.godot/imported/- Press Start -.mp3-4e2f5b18b7488a13225feef10df716b7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

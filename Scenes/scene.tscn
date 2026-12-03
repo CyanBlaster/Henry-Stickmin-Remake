@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3 uid="uid://cfov00f8hg7o5"]
+
+[ext_resource type="Texture2D" uid="uid://ce5r3u15260xl" path="res://Sprites/sky.webp" id="1_8t5iv"]
+[ext_resource type="Texture2D" uid="uid://cps5cyjd5p5os" path="res://Sprites/HStickmin.webp" id="1_lrus4"]
+[ext_resource type="Script" uid="uid://sssao0a1yn23" path="res://Scripts/play_button.gd" id="2_8t5iv"]
+[ext_resource type="AudioStream" uid="uid://ciijlfw4ls0tb" path="res://Sounds/- Press Start -.mp3" id="3_yp48q"]
+[ext_resource type="Texture2D" uid="uid://b15vwq1uy3g8m" path="res://Sprites/Breaking_the_Bank_new_logo.webp" id="5_3bdrj"]
+[ext_resource type="Texture2D" uid="uid://bonjmqsmfsy6s" path="res://Sprites/di6nq8r-cdb3487a-e0ef-4fe5-85ac-8e41cc13705d.png" id="6_ubbiv"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(538, 290)
+texture = ExtResource("1_8t5iv")
+
+[node name="HStickmin" type="Sprite2D" parent="."]
+position = Vector2(210, 739)
+texture = ExtResource("1_lrus4")
+
+[node name="Play Button" type="Button" parent="."]
+offset_left = 632.0
+offset_top = 327.0
+offset_right = 910.0
+offset_bottom = 461.0
+theme_override_font_sizes/font_size = 32
+text = "Play"
+script = ExtResource("2_8t5iv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_yp48q")
+autoplay = true
+
+[node name="BreakingTheBankNewLogo" type="Sprite2D" parent="."]
+position = Vector2(769, 200.00003)
+scale = Vector2(0.67482513, 0.6748252)
+texture = ExtResource("5_3bdrj")
+
+[node name="Logo" type="Sprite2D" parent="."]
+position = Vector2(767, 101.00001)
+scale = Vector2(0.67760617, 0.67760617)
+texture = ExtResource("6_ubbiv")
+region_enabled = true
+region_rect = Rect2(93.40564, 184.84338, 1099.749, 259.37476)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 668.0
+offset_top = 250.0
+offset_right = 850.0
+offset_bottom = 295.0
+theme_override_colors/font_color = Color(0.11764706, 0.24705882, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Reimagined"
+
+[connection signal="pressed" from="Play Button" to="Play Button" method="_on_pressed"]

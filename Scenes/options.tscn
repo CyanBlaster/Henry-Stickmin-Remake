@@ -1,0 +1,32 @@
+[gd_scene load_steps=8 format=3 uid="uid://biviijs0m0ldq"]
+
+[ext_resource type="Script" uid="uid://dgq3pynwcyi6n" path="res://Scripts/options.gd" id="1_0kfld"]
+[ext_resource type="PackedScene" uid="uid://vi2v4l2s41yr" path="res://Scenes/teleporter.tscn" id="1_kls10"]
+[ext_resource type="PackedScene" uid="uid://dnhoh6ehu8y25" path="res://Scenes/disguise.tscn" id="2_0kfld"]
+[ext_resource type="PackedScene" uid="uid://ba42bm4ryjpid" path="res://Scenes/shovel.tscn" id="3_w5qgn"]
+[ext_resource type="PackedScene" uid="uid://b8fm41pom0koh" path="res://Scenes/wrecking_ball.tscn" id="4_vmi34"]
+[ext_resource type="PackedScene" uid="uid://uvloupokqeat" path="res://Scenes/explosives.tscn" id="5_o5iem"]
+[ext_resource type="PackedScene" uid="uid://dy7hpjxmxls46" path="res://Scenes/laser.tscn" id="6_qnkuw"]
+
+[node name="Options" type="Node2D"]
+script = ExtResource("1_0kfld")
+
+[node name="Teleporter" parent="." instance=ExtResource("1_kls10")]
+position = Vector2(834, 3)
+
+[node name="Disguise" parent="." instance=ExtResource("2_0kfld")]
+position = Vector2(861, 268)
+
+[node name="Shovel" parent="." instance=ExtResource("3_w5qgn")]
+position = Vector2(207, 168)
+
+[node name="Wrecking Ball" parent="." instance=ExtResource("4_vmi34")]
+position = Vector2(590, 467)
+
+[node name="Explosives" parent="." instance=ExtResource("5_o5iem")]
+position = Vector2(588, 168)
+
+[node name="Laser" parent="." instance=ExtResource("6_qnkuw")]
+position = Vector2(225, 457)
+
+[connection signal="input_event" from="Shovel" to="." method="_on_shovel_input_event"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cps5cyjd5p5os"
-path="res://.godot/imported/HStickmin.webp-3ca6572629c078f0da77ef80a85b8494.ctex"
+uid="uid://b5m8v6b1mveie"
+path="res://.godot/imported/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Fail Screen (Breaking the Bank).png-227b7189d916aa7559626388b0a4d828.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://HStickmin.webp"
-dest_files=["res://.godot/imported/HStickmin.webp-3ca6572629c078f0da77ef80a85b8494.ctex"]
+source_file="res://Sprites/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Fail Screen (Breaking the Bank).png"
+dest_files=["res://.godot/imported/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Fail Screen (Breaking the Bank).png-227b7189d916aa7559626388b0a4d828.ctex"]
 
 [params]
 

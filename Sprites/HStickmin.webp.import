@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgja3beg30o7e"
-path="res://.godot/imported/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Choices (Breaking the Bank).png-ee76858bcbdf224c075da7f6b0e820ba.ctex"
+uid="uid://cps5cyjd5p5os"
+path="res://.godot/imported/HStickmin.webp-b4c7ae7e54a756f4b20c36d3ad453fba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Choices (Breaking the Bank).png"
-dest_files=["res://.godot/imported/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Choices (Breaking the Bank).png-ee76858bcbdf224c075da7f6b0e820ba.ctex"]
+source_file="res://Sprites/HStickmin.webp"
+dest_files=["res://.godot/imported/HStickmin.webp-b4c7ae7e54a756f4b20c36d3ad453fba.ctex"]
 
 [params]
 

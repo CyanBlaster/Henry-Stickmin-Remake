@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://uvloupokqeat"]
+
+[ext_resource type="Texture2D" uid="uid://bgja3beg30o7e" path="res://Sprites/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Choices (Breaking the Bank).png" id="1_3balw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3balw"]
+size = Vector2(231, 261.5)
+
+[node name="Explosives" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, 2)
+texture = ExtResource("1_3balw")
+region_enabled = true
+region_rect = Rect2(613.939, 921.348, 244.36945, 278.1057)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-5, 13.75)
+shape = SubResource("RectangleShape2D_3balw")

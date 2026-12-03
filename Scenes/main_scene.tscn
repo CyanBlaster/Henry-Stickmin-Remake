@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://mgesn8yvnuop"]
+
+[ext_resource type="Texture2D" uid="uid://yw8uqqisdqy5" path="res://Sprites/background.png" id="1_jv6wh"]
+[ext_resource type="PackedScene" uid="uid://q1wyd00lddrg" path="res://Scenes/henry.tscn" id="2_x6ack"]
+[ext_resource type="PackedScene" uid="uid://biviijs0m0ldq" path="res://Scenes/options.tscn" id="3_iacmt"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sky" type="Sprite2D" parent="."]
+position = Vector2(566, 200.00002)
+scale = Vector2(2.070248, 2.070248)
+texture = ExtResource("1_jv6wh")
+region_enabled = true
+region_rect = Rect2(-9.040039, 1297.0035, 586.31885, 207.2334)
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(626.9442, 263.75)
+scale = Vector2(2.070248, 2.070248)
+texture = ExtResource("1_jv6wh")
+region_enabled = true
+region_rect = Rect2(0, 538.8326, 639, 363.92206)
+
+[node name="Henry" parent="." instance=ExtResource("2_x6ack")]
+position = Vector2(325, 316)
+
+[node name="Options" parent="." instance=ExtResource("3_iacmt")]
+visible = false
