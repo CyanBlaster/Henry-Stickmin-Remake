@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://mgesn8yvnuop"]
+[gd_scene load_steps=14 format=3 uid="uid://mgesn8yvnuop"]
 
 [ext_resource type="Script" uid="uid://ct8gswhn4kf1w" path="res://Scenes/main_scene.gd" id="1_iacmt"]
 [ext_resource type="Texture2D" uid="uid://yw8uqqisdqy5" path="res://Sprites/background.png" id="1_jv6wh"]
@@ -11,10 +11,11 @@
 [ext_resource type="VideoStream" uid="uid://bjqadly65c6wp" path="res://Animations/Laser (1).ogv" id="8_m1efj"]
 [ext_resource type="VideoStream" uid="uid://dvxv4x0kigvxv" path="res://Animations/Wrecking-Ball.ogv" id="9_mai8y"]
 [ext_resource type="VideoStream" uid="uid://rx854dumpoud" path="res://Animations/Disguise.ogv" id="10_76v2p"]
+[ext_resource type="PackedScene" uid="uid://boafgw5xuqwkx" path="res://fake_win_screen.tscn" id="12_drdnd"]
 
 [sub_resource type="Theme" id="Theme_x6ack"]
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("shovelAnimation", "explosiveAnimation", "teleporterAnimation", "laserAnimation", "wreckingBallAnimation", "disguiseAnimation", "fail_screen")]
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("shovelAnimation", "explosiveAnimation", "teleporterAnimation", "laserAnimation", "wreckingBallAnimation", "disguiseAnimation", "fail_screen", "win_screen")]
 script = ExtResource("1_iacmt")
 shovelAnimation = NodePath("Shovel")
 explosiveAnimation = NodePath("Explosives")
@@ -23,6 +24,7 @@ laserAnimation = NodePath("Lazer")
 wreckingBallAnimation = NodePath("Wrecking Ball")
 disguiseAnimation = NodePath("Disguise")
 fail_screen = NodePath("Fail_Screen")
+win_screen = NodePath("FakeWinScreen")
 
 [node name="Sky" type="Sprite2D" parent="."]
 position = Vector2(566, 200.00002)
@@ -91,3 +93,7 @@ expand = true
 
 [node name="Fail_Screen" parent="." instance=ExtResource("6_6ev3c")]
 visible = false
+
+[node name="FakeWinScreen" parent="." instance=ExtResource("12_drdnd")]
+visible = false
+position = Vector2(-6, -3)

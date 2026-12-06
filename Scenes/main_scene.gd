@@ -7,6 +7,7 @@ extends Node2D
 @export var wreckingBallAnimation : VideoStreamPlayer
 @export var disguiseAnimation : VideoStreamPlayer
 @export var fail_screen : Node2D
+@export var win_screen : Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	fail_screen.hide()
@@ -14,6 +15,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if (global.cutscene1):
+		global.texttype = 1
 		global.cutscene1 = false
 		shovelAnimation.show()
 		shovelAnimation.play()
@@ -21,6 +23,7 @@ func _process(_delta: float) -> void:
 		await shovelAnimation.finished
 		fail_screen.show()
 	if (global.cutscene2):
+		global.texttype = 2
 		global.cutscene2 = false
 		explosiveAnimation.show()
 		explosiveAnimation.play()
@@ -28,6 +31,7 @@ func _process(_delta: float) -> void:
 		await explosiveAnimation.finished
 		fail_screen.show()
 	if (global.cutscene3):
+		global.texttype = 3
 		global.cutscene3 = false
 		teleporterAnimation.show()
 		teleporterAnimation.play()
@@ -35,6 +39,7 @@ func _process(_delta: float) -> void:
 		await teleporterAnimation.finished
 		fail_screen.show()
 	if (global.cutscene4):
+		global.texttype = 4
 		global.cutscene4 = false
 		laserAnimation.show()
 		laserAnimation.play()
@@ -42,6 +47,7 @@ func _process(_delta: float) -> void:
 		await laserAnimation.finished
 		fail_screen.show()
 	if (global.cutscene5):
+		global.texttype = 5
 		global.cutscene5 = false
 		wreckingBallAnimation.show()
 		wreckingBallAnimation.play()
@@ -54,6 +60,7 @@ func _process(_delta: float) -> void:
 		disguiseAnimation.play()
 		await disguiseAnimation.finished
 		disguiseAnimation.hide()
+		win_screen.show()
 	if(global.retrynow or Input.is_action_just_pressed("ui_accept")):
 		fail_screen.hide()
 		shovelAnimation.hide()

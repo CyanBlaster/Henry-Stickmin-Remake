@@ -1,12 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://b6ellfwcgl5hc"]
+[gd_scene load_steps=5 format=3 uid="uid://b6ellfwcgl5hc"]
 
 [ext_resource type="Texture2D" uid="uid://b5m8v6b1mveie" path="res://Sprites/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Fail Screen (Breaking the Bank).png" id="1_7ctyi"]
 [ext_resource type="Script" uid="uid://hk6i6oyyck2m" path="res://Scenes/fail_screen.gd" id="1_qgjdb"]
 [ext_resource type="PackedScene" uid="uid://b4xjj0rc8d7p7" path="res://Scenes/retry.tscn" id="2_fg7so"]
 
-[node name="Fail_Screen" type="Node2D" node_paths=PackedStringArray("fail_tracker")]
+[sub_resource type="Theme" id="Theme_qgjdb"]
+
+[node name="Fail_Screen" type="Node2D" node_paths=PackedStringArray("fail_tracker", "mocking_text")]
 script = ExtResource("1_qgjdb")
 fail_tracker = NodePath("Fail Tracker")
+mocking_text = NodePath("Mocking Text")
 
 [node name="Transparent Screen" type="Sprite2D" parent="."]
 position = Vector2(574.2578, 326)
@@ -40,11 +43,21 @@ offset_bottom = 609.0
 theme_override_font_sizes/font_size = 56
 text = "0"
 
-[node name="Label" type="Label" parent="."]
-offset_left = 391.0
-offset_top = 519.0
-offset_right = 722.0
-offset_bottom = 568.0
+[node name="Mocking Text" type="Label" parent="."]
+offset_left = 478.0
+offset_top = 390.0
+offset_right = 686.0
+offset_bottom = 413.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "Henry tried to swim in lava"
+
+[node name="PSA" type="Label" parent="."]
+offset_left = 423.0
+offset_top = 515.0
+offset_right = 754.0
+offset_bottom = 564.0
+theme = SubResource("Theme_qgjdb")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
 text = "Alternatively, in the case
 the retry button isn't working, press space."
 horizontal_alignment = 1
