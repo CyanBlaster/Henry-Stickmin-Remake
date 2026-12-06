@@ -1,10 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://mgesn8yvnuop"]
+[gd_scene load_steps=8 format=3 uid="uid://mgesn8yvnuop"]
 
+[ext_resource type="Script" uid="uid://ct8gswhn4kf1w" path="res://Scenes/main_scene.gd" id="1_iacmt"]
 [ext_resource type="Texture2D" uid="uid://yw8uqqisdqy5" path="res://Sprites/background.png" id="1_jv6wh"]
 [ext_resource type="PackedScene" uid="uid://q1wyd00lddrg" path="res://Scenes/henry.tscn" id="2_x6ack"]
 [ext_resource type="PackedScene" uid="uid://biviijs0m0ldq" path="res://Scenes/options.tscn" id="3_iacmt"]
+[ext_resource type="VideoStream" uid="uid://bsf6lgu4qnrf1" path="res://Animations/Explosives.ogv" id="4_x6ack"]
+[ext_resource type="PackedScene" uid="uid://b6ellfwcgl5hc" path="res://Scenes/fail_screen.tscn" id="6_6ev3c"]
 
-[node name="Node2D" type="Node2D"]
+[sub_resource type="Theme" id="Theme_x6ack"]
+
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("explosiveAnimation")]
+script = ExtResource("1_iacmt")
+explosiveAnimation = NodePath("Explosives")
 
 [node name="Sky" type="Sprite2D" parent="."]
 position = Vector2(566, 200.00002)
@@ -14,8 +21,8 @@ region_enabled = true
 region_rect = Rect2(-9.040039, 1297.0035, 586.31885, 207.2334)
 
 [node name="Background" type="Sprite2D" parent="."]
-position = Vector2(626.9442, 263.75)
-scale = Vector2(2.070248, 2.070248)
+position = Vector2(609.19836, 284.00003)
+scale = Vector2(2.181818, 2.181818)
 texture = ExtResource("1_jv6wh")
 region_enabled = true
 region_rect = Rect2(0, 538.8326, 639, 363.92206)
@@ -24,4 +31,42 @@ region_rect = Rect2(0, 538.8326, 639, 363.92206)
 position = Vector2(325, 316)
 
 [node name="Options" parent="." instance=ExtResource("3_iacmt")]
+visible = false
+
+[node name="Shovel" type="VideoStreamPlayer" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Explosives" type="VideoStreamPlayer" parent="."]
+visible = false
+offset_left = 2.0
+offset_top = -8.0
+offset_right = 1171.7778
+offset_bottom = 650.0
+theme = SubResource("Theme_x6ack")
+stream = ExtResource("4_x6ack")
+expand = true
+
+[node name="Teleporter" type="VideoStreamPlayer" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Lazer" type="VideoStreamPlayer" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Wrecking Ball" type="VideoStreamPlayer" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Disguise" type="VideoStreamPlayer" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fail_Screen" parent="." instance=ExtResource("6_6ev3c")]
 visible = false

@@ -1,11 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://dnhoh6ehu8y25"]
+[gd_scene load_steps=4 format=3 uid="uid://dnhoh6ehu8y25"]
 
+[ext_resource type="Script" uid="uid://dl7o0eiv134x0" path="res://Scenes/disguise.gd" id="1_6e21b"]
 [ext_resource type="Texture2D" uid="uid://bgja3beg30o7e" path="res://Sprites/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Choices (Breaking the Bank).png" id="1_j7j8k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j7j8k"]
 size = Vector2(231, 261.5)
 
-[node name="Disguise" type="Node2D"]
+[node name="Disguise" type="StaticBody2D"]
+script = ExtResource("1_6e21b")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(111, 197)
@@ -13,8 +15,8 @@ texture = ExtResource("1_j7j8k")
 region_enabled = true
 region_rect = Rect2(201.3534, 911.8401, 222.39685, 293.31982)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D"]
-position = Vector2(-4, 11.75)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(107, 208.75)
 shape = SubResource("RectangleShape2D_j7j8k")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -1,20 +1,22 @@
-[gd_scene load_steps=3 format=3 uid="uid://vi2v4l2s41yr"]
+[gd_scene load_steps=4 format=3 uid="uid://vi2v4l2s41yr"]
 
-[ext_resource type="Texture2D" uid="uid://bgja3beg30o7e" path="res://Sprites/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Choices (Breaking the Bank).png" id="1_eumkw"]
+[ext_resource type="Script" uid="uid://de81ahchspjbo" path="res://Scenes/teleporter.gd" id="1_75k4i"]
+[ext_resource type="Texture2D" uid="uid://bgja3beg30o7e" path="res://Sprites/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Choices (Breaking the Bank).png" id="1_uqvdf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eumkw"]
 size = Vector2(231, 233)
 
-[node name="Teleporter" type="Node2D"]
+[node name="Teleporter" type="StaticBody2D"]
+script = ExtResource("1_75k4i")
 
 [node name="PcComputerTheHenryStickminCollectionBreakingTheBankChoices(breakingTheBank)" type="Sprite2D" parent="."]
 position = Vector2(124, 179)
-texture = ExtResource("1_eumkw")
+texture = ExtResource("1_uqvdf")
 region_enabled = true
 region_rect = Rect2(1202.89, 934.2008, 243.10999, 270.9591)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(133.5, 188.5)
 shape = SubResource("RectangleShape2D_eumkw")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -28,5 +28,3 @@ position = Vector2(588, 168)
 
 [node name="Laser" parent="." instance=ExtResource("6_qnkuw")]
 position = Vector2(225, 457)
-
-[connection signal="input_event" from="Shovel" to="." method="_on_shovel_input_event"]

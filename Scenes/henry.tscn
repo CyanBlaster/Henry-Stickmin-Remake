@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://q1wyd00lddrg"]
+[gd_scene load_steps=11 format=3 uid="uid://q1wyd00lddrg"]
 
 [ext_resource type="Script" uid="uid://ljl380amnc3j" path="res://Scripts/henry.gd" id="1_svdrf"]
 [ext_resource type="Texture2D" uid="uid://lmpb880r35x1" path="res://Sprites/henry_stickmin_sprite_sheet_by_imyellowz_denq0nw (1).png" id="1_yqxi7"]
+[ext_resource type="Texture2D" uid="uid://cu4lo1nhlc1ai" path="res://Sprites/DS _ DSi - Sonic Rush Adventure - Miscellaneous - Explosions.png" id="3_lhgxf"]
 
 [sub_resource type="Animation" id="Animation_ytur3"]
 length = 0.001
@@ -34,15 +35,68 @@ tracks/0/keys = {
 "values": [Rect2(22.54992, 18.51033, 21.348328, 43.01528), Rect2(512.52893, 611.08325, 35.31189, 52.592163), Rect2(574.2055, 613.7352, 32.77124, 46.26532), Rect2(642.6894, 613.7352, 28.003601, 47.430054), Rect2(707.7933, 613.7352, 25.457825, 47.430054)]
 }
 
+[sub_resource type="Animation" id="Animation_1wohy"]
+resource_name = "Explosives"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Henry:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 0.5, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(3138.8486, 620.9584, 27.3208, 40.98114), Rect2(1536.1451, 619.9612, 34.38159, 41.920837), Rect2(1597.1244, 620.62573, 37.853516, 41.007874), Rect2(1662.2466, 620.62573, 35.686768, 41.007874), Rect2(1723.8656, 614.46344, 39.95642, 47.170166), Rect2(1789.0844, 614.46344, 37.32068, 47.170166), Rect2(1857.5663, 614.46344, 31.302856, 47.170166), Rect2(1922.5789, 614.46344, 33.54236, 47.170166), Rect2(1982.5386, 614.46344, 39.61499, 47.170166), Rect2(3138.8486, 620.9584, 27.3208, 40.98114)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1bjdr"]
 _data = {
+&"Explosives": SubResource("Animation_1wohy"),
 &"RESET": SubResource("Animation_ytur3"),
 &"Think": SubResource("Animation_svdrf")
 }
 
+[sub_resource type="Animation" id="Animation_lhgxf"]
+resource_name = "boom"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Explosion:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(125.01376, 74.721306, 68.97058, 71.39057), Rect2(190.21696, 74.721306, 69.43089, 71.39057), Rect2(260.8136, 74.721306, 68.866394, 71.39057), Rect2(334.36966, 74.721306, 67.61893, 71.39057), Rect2(406.5688, 74.721306, 72.87814, 71.39057), Rect2(476.44165, 74.721306, 74.3808, 71.39057), Rect2(550.0711, 74.721306, 75.88342, 71.39057), Rect2(624.4519, 74.721306, 73.629456, 71.39057), Rect2(589.8911, 227.91005, 108.19025, 46.581894)]
+}
+
+[sub_resource type="Animation" id="Animation_3hqgy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Explosion:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(125.01376, 74.721306, 68.97058, 71.39057)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0anwe"]
+_data = {
+&"RESET": SubResource("Animation_3hqgy"),
+&"boom": SubResource("Animation_lhgxf")
+}
+
 [node name="Henry" type="Node2D" node_paths=PackedStringArray("animator")]
 script = ExtResource("1_svdrf")
-animator = NodePath("AnimationPlayer")
+animator = NodePath("Henry Animations")
 
 [node name="Henry" type="Sprite2D" parent="."]
 position = Vector2(-6.9999924, 1.0000153)
@@ -52,7 +106,26 @@ region_enabled = true
 region_rect = Rect2(7.020874, -6.1331787, 45.94989, 83.54529)
 region_filter_clip_enabled = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="Henry Animations" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_1bjdr")
 }
+
+[node name="Explosion" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(11.999998, -12.999994)
+scale = Vector2(7.977273, 7.9772725)
+texture = ExtResource("3_lhgxf")
+region_enabled = true
+region_rect = Rect2(125.01376, 74.721306, 68.97058, 71.39057)
+
+[node name="Explosion Animations" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0anwe")
+}
+
+[node name="Dynamite" type="Sprite2D" parent="."]
+visible = false
+
+[node name="Dynamite Animations" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Dynamite")
