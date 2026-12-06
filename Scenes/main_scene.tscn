@@ -14,7 +14,7 @@
 
 [sub_resource type="Theme" id="Theme_x6ack"]
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("shovelAnimation", "explosiveAnimation", "teleporterAnimation", "laserAnimation", "wreckingBallAnimation", "disguiseAnimation")]
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("shovelAnimation", "explosiveAnimation", "teleporterAnimation", "laserAnimation", "wreckingBallAnimation", "disguiseAnimation", "fail_screen")]
 script = ExtResource("1_iacmt")
 shovelAnimation = NodePath("Shovel")
 explosiveAnimation = NodePath("Explosives")
@@ -22,6 +22,7 @@ teleporterAnimation = NodePath("Teleporter")
 laserAnimation = NodePath("Lazer")
 wreckingBallAnimation = NodePath("Wrecking Ball")
 disguiseAnimation = NodePath("Disguise")
+fail_screen = NodePath("Fail_Screen")
 
 [node name="Sky" type="Sprite2D" parent="."]
 position = Vector2(566, 200.00002)

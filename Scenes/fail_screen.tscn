@@ -4,22 +4,26 @@
 [ext_resource type="Script" uid="uid://hk6i6oyyck2m" path="res://Scenes/fail_screen.gd" id="1_qgjdb"]
 [ext_resource type="PackedScene" uid="uid://b4xjj0rc8d7p7" path="res://Scenes/retry.tscn" id="2_fg7so"]
 
-[node name="Fail_Screen" type="Node2D"]
+[node name="Fail_Screen" type="Node2D" node_paths=PackedStringArray("fail_tracker")]
 script = ExtResource("1_qgjdb")
+fail_tracker = NodePath("Fail Tracker")
 
 [node name="Transparent Screen" type="Sprite2D" parent="."]
-position = Vector2(579.0862, 328.75003)
-scale = Vector2(0.89348716, 0.8934871)
+position = Vector2(574.2578, 326)
+scale = Vector2(0.9009499, 0.90094984)
 texture = ExtResource("1_7ctyi")
 region_enabled = true
 region_rect = Rect2(529.5533, 14.157402, 1294.398, 737.9012)
 
 [node name="Fail Title" type="Sprite2D" parent="."]
-position = Vector2(577, 185.00002)
+position = Vector2(595, 182.00002)
 scale = Vector2(0.89348716, 0.8934871)
 texture = ExtResource("1_7ctyi")
 region_enabled = true
 region_rect = Rect2(4.641144, -3.615326, 503.98923, 247.67554)
+
+[node name="retry" parent="." instance=ExtResource("2_fg7so")]
+position = Vector2(4, -3)
 
 [node name="Unique Fails" type="Sprite2D" parent="."]
 position = Vector2(1061, 579)
@@ -28,6 +32,21 @@ texture = ExtResource("1_7ctyi")
 region_enabled = true
 region_rect = Rect2(742.10034, 758.16144, 124.994385, 96.40509)
 
-[node name="retry" parent="." instance=ExtResource("2_fg7so")]
+[node name="Fail Tracker" type="Label" parent="."]
+offset_left = 1030.0
+offset_top = 521.0
+offset_right = 1070.0
+offset_bottom = 609.0
+theme_override_font_sizes/font_size = 56
+text = "0"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 391.0
+offset_top = 519.0
+offset_right = 722.0
+offset_bottom = 568.0
+text = "Alternatively, in the case
+the retry button isn't working, press space."
+horizontal_alignment = 1
 
 [connection signal="input_event" from="retry" to="." method="_on_retry_input_event"]

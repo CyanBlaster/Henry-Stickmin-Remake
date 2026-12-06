@@ -1,16 +1,8 @@
 extends Node2D
+@export var fail_tracker : Label
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass 
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_retry_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if(event.is_action("click")):
-		hide()
+func _process(_delta: float) -> void:
+	fail_tracker.text = str(global.fails)

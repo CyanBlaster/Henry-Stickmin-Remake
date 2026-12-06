@@ -3,8 +3,6 @@ extends StaticBody2D
 func _ready() -> void:
 	input_pickable = true
 
-
-
 func _process(_delta: float) -> void:
 	pass
 
