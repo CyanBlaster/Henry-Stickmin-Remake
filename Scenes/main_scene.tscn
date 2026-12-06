@@ -1,17 +1,27 @@
-[gd_scene load_steps=8 format=3 uid="uid://mgesn8yvnuop"]
+[gd_scene load_steps=13 format=3 uid="uid://mgesn8yvnuop"]
 
 [ext_resource type="Script" uid="uid://ct8gswhn4kf1w" path="res://Scenes/main_scene.gd" id="1_iacmt"]
 [ext_resource type="Texture2D" uid="uid://yw8uqqisdqy5" path="res://Sprites/background.png" id="1_jv6wh"]
 [ext_resource type="PackedScene" uid="uid://q1wyd00lddrg" path="res://Scenes/henry.tscn" id="2_x6ack"]
 [ext_resource type="PackedScene" uid="uid://biviijs0m0ldq" path="res://Scenes/options.tscn" id="3_iacmt"]
 [ext_resource type="VideoStream" uid="uid://bsf6lgu4qnrf1" path="res://Animations/Explosives.ogv" id="4_x6ack"]
+[ext_resource type="VideoStream" uid="uid://chyvnkqxiwerm" path="res://Animations/Shovel.ogv" id="5_maf8m"]
 [ext_resource type="PackedScene" uid="uid://b6ellfwcgl5hc" path="res://Scenes/fail_screen.tscn" id="6_6ev3c"]
+[ext_resource type="VideoStream" uid="uid://pe64ch2th7ck" path="res://Animations/Teleporter (1).ogv" id="7_mai8y"]
+[ext_resource type="VideoStream" uid="uid://bjqadly65c6wp" path="res://Animations/Laser (1).ogv" id="8_m1efj"]
+[ext_resource type="VideoStream" uid="uid://dvxv4x0kigvxv" path="res://Animations/Wrecking-Ball.ogv" id="9_mai8y"]
+[ext_resource type="VideoStream" uid="uid://rx854dumpoud" path="res://Animations/Disguise.ogv" id="10_76v2p"]
 
 [sub_resource type="Theme" id="Theme_x6ack"]
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("explosiveAnimation")]
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("shovelAnimation", "explosiveAnimation", "teleporterAnimation", "laserAnimation", "wreckingBallAnimation", "disguiseAnimation")]
 script = ExtResource("1_iacmt")
+shovelAnimation = NodePath("Shovel")
 explosiveAnimation = NodePath("Explosives")
+teleporterAnimation = NodePath("Teleporter")
+laserAnimation = NodePath("Lazer")
+wreckingBallAnimation = NodePath("Wrecking Ball")
+disguiseAnimation = NodePath("Disguise")
 
 [node name="Sky" type="Sprite2D" parent="."]
 position = Vector2(566, 200.00002)
@@ -35,8 +45,10 @@ visible = false
 
 [node name="Shovel" type="VideoStreamPlayer" parent="."]
 visible = false
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1160.0
+offset_bottom = 648.0
+stream = ExtResource("5_maf8m")
+expand = true
 
 [node name="Explosives" type="VideoStreamPlayer" parent="."]
 visible = false
@@ -50,23 +62,31 @@ expand = true
 
 [node name="Teleporter" type="VideoStreamPlayer" parent="."]
 visible = false
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1202.0
+offset_bottom = 655.0
+stream = ExtResource("7_mai8y")
+expand = true
 
 [node name="Lazer" type="VideoStreamPlayer" parent="."]
 visible = false
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1151.0
+offset_bottom = 648.0
+stream = ExtResource("8_m1efj")
+expand = true
 
 [node name="Wrecking Ball" type="VideoStreamPlayer" parent="."]
 visible = false
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1157.0
+offset_bottom = 648.0
+stream = ExtResource("9_mai8y")
+expand = true
 
 [node name="Disguise" type="VideoStreamPlayer" parent="."]
 visible = false
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1155.0
+offset_bottom = 646.0
+stream = ExtResource("10_76v2p")
+expand = true
 
 [node name="Fail_Screen" parent="." instance=ExtResource("6_6ev3c")]
 visible = false

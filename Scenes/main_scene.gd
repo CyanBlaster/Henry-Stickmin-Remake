@@ -11,12 +11,13 @@ func _ready() -> void:
 	pass 
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if (global.cutscene1):
 		global.cutscene1 = false
 		shovelAnimation.show()
 		shovelAnimation.play()
+		await shovelAnimation.finished
+		shovelAnimation.hide()
 	if (global.cutscene2):
 		global.cutscene2 = false
 		explosiveAnimation.show()
@@ -27,15 +28,23 @@ func _process(_delta: float) -> void:
 		global.cutscene3 = false
 		teleporterAnimation.show()
 		teleporterAnimation.play()
+		await teleporterAnimation.finished
+		teleporterAnimation.hide()
 	if (global.cutscene4):
 		global.cutscene4 = false
 		laserAnimation.show()
 		laserAnimation.play()
+		await laserAnimation.finished
+		laserAnimation.hide()
 	if (global.cutscene5):
 		global.cutscene5 = false
 		wreckingBallAnimation.show()
 		wreckingBallAnimation.play()
+		await wreckingBallAnimation.finished
+		wreckingBallAnimation.hide()
 	if (global.cutscene6):
 		global.cutscene6 = false
 		disguiseAnimation.show()
 		disguiseAnimation.play()
+		await disguiseAnimation.finished
+		disguiseAnimation.hide()

@@ -1,8 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://b4xjj0rc8d7p7"]
+[gd_scene load_steps=4 format=3 uid="uid://b4xjj0rc8d7p7"]
 
+[ext_resource type="Script" uid="uid://bkouvy7wict4f" path="res://Scenes/retry.gd" id="1_7n2l4"]
 [ext_resource type="Texture2D" uid="uid://b5m8v6b1mveie" path="res://Sprites/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Fail Screen (Breaking the Bank).png" id="1_am8c3"]
 
-[node name="retry" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6verv"]
+size = Vector2(128, 80)
+
+[node name="retry" type="StaticBody2D"]
+script = ExtResource("1_7n2l4")
 
 [node name="Retry Button" type="Sprite2D" parent="."]
 position = Vector2(99.99997, 577)
@@ -10,3 +15,7 @@ scale = Vector2(0.89348716, 0.8934871)
 texture = ExtResource("1_am8c3")
 region_enabled = true
 region_rect = Rect2(8.2304535, 740.6172, 154.60915, 99.85181)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(101, 579)
+shape = SubResource("RectangleShape2D_6verv")

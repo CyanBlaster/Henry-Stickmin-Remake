@@ -1,9 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://b6ellfwcgl5hc"]
+[gd_scene load_steps=4 format=3 uid="uid://b6ellfwcgl5hc"]
 
 [ext_resource type="Texture2D" uid="uid://b5m8v6b1mveie" path="res://Sprites/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Fail Screen (Breaking the Bank).png" id="1_7ctyi"]
+[ext_resource type="Script" uid="uid://hk6i6oyyck2m" path="res://Scenes/fail_screen.gd" id="1_qgjdb"]
 [ext_resource type="PackedScene" uid="uid://b4xjj0rc8d7p7" path="res://Scenes/retry.tscn" id="2_fg7so"]
 
 [node name="Fail_Screen" type="Node2D"]
+script = ExtResource("1_qgjdb")
 
 [node name="Transparent Screen" type="Sprite2D" parent="."]
 position = Vector2(579.0862, 328.75003)
@@ -27,3 +29,5 @@ region_enabled = true
 region_rect = Rect2(742.10034, 758.16144, 124.994385, 96.40509)
 
 [node name="retry" parent="." instance=ExtResource("2_fg7so")]
+
+[connection signal="input_event" from="retry" to="." method="_on_retry_input_event"]
