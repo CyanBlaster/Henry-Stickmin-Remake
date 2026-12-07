@@ -25,9 +25,6 @@ texture = ExtResource("1_7ctyi")
 region_enabled = true
 region_rect = Rect2(4.641144, -3.615326, 503.98923, 247.67554)
 
-[node name="retry" parent="." instance=ExtResource("2_fg7so")]
-position = Vector2(4, -3)
-
 [node name="Unique Fails" type="Sprite2D" parent="."]
 position = Vector2(1061, 579)
 scale = Vector2(0.89348716, 0.8934871)
@@ -61,5 +58,8 @@ theme_override_colors/font_color = Color(1, 0, 0, 1)
 text = "Alternatively, in the case
 the retry button isn't working, press space."
 horizontal_alignment = 1
+
+[node name="retry" parent="." instance=ExtResource("2_fg7so")]
+position = Vector2(4, -3)
 
 [connection signal="input_event" from="retry" to="." method="_on_retry_input_event"]
