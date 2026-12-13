@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://ba42bm4ryjpid"]
+
+[ext_resource type="Script" uid="uid://37irii4uo0h6" path="res://Scripts/shovel.gd" id="1_o1hr1"]
+[ext_resource type="Texture2D" uid="uid://bgja3beg30o7e" path="res://Sprites/PC _ Computer - The Henry Stickmin Collection - Breaking the Bank - Choices (Breaking the Bank).png" id="2_m4ff3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkwih"]
+size = Vector2(231, 261.5)
+
+[node name="Shovel" type="StaticBody2D"]
+script = ExtResource("1_o1hr1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(3, 1)
+texture = ExtResource("2_m4ff3")
+region_enabled = true
+region_rect = Rect2(418.48724, 936.0257, 181.74353, 254.86859)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 12.75)
+shape = SubResource("RectangleShape2D_rkwih")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_shape_entered" from="." to="." method="_on_mouse_shape_entered"]
